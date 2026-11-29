@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173f35">
+<title>MenuMate — Cafe Demo</title>
+<style>
+:root{--green:#173f35;--green2:#245b4d;--cream:#f7f4ec;--paper:#fffefa;--ink:#202923;--muted:#6d776f;--line:#e6e4da;--orange:#c87942;--red:#a53d35}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--green);color:white;padding:22px 18px 18px}
+.wrap{max-width:760px;margin:auto}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:850;font-size:23px;letter-spacing:-.6px}.logo span{color:#e8b77e}
+.pill{font-size:11px;background:#ffffff20;border:1px solid #ffffff40;padding:5px 9px;border-radius:20px}
+header p{color:#d9e5df;font-size:13px;margin:7px 0 0}
+nav{display:flex;gap:8px;padding:14px 16px;background:#fffefa;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+nav button{flex:1;border:1px solid var(--line);background:white;color:var(--green);padding:11px 8px;border-radius:12px;font-weight:700}
+nav button.active{background:var(--green);color:white;border-color:var(--green)}
+main{max-width:760px;margin:0 auto;padding:18px 15px 42px}
+.notice{background:#fff5e8;border:1px solid #f0d9bb;color:#694b2e;padding:12px;border-radius:12px;font-size:12px;line-height:1.45;margin-bottom:17px}
+h1{font-size:22px;margin:4px 0 5px;letter-spacing:-.5px} .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;box-shadow:0 3px 14px #1b33200a}
+label{display:block;font-size:12px;font-weight:700;color:#4f5b53;margin:10px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #d9ddd5;border-radius:10px;background:white;font:inherit;font-size:14px;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.primary{background:var(--green);color:white;border:0;border-radius:11px;padding:12px 15px;font-weight:750;width:100%;margin-top:12px}
+.secondary{background:#edf2ed;color:var(--green);border:1px solid #d7e1d9;border-radius:10px;padding:9px 12px;font-weight:700}
+.danger{background:#fff0ed;color:var(--red);border:1px solid #f0d0ca;border-radius:10px;padding:8px 10px;font-weight:700}
+.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}.emoji{width:48px;height:48px;border-radius:13px;background:#f0eee5;display:grid;place-items:center;font-size:25px;flex-shrink:0}
+.item-info{min-width:0;flex:1}.item-info strong{display:block;font-size:14px}.item-info small{color:var(--muted);font-size:12px}
+.price{font-weight:800;color:var(--green);white-space:nowrap}
+.item-actions{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.item-actions button{font-size:11px;padding:6px 8px}
+.off{opacity:.48}.category{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--orange);margin:20px 0 7px;text-transform:uppercase}
+.cafe-head{text-align:center;padding:18px 12px 12px}.cafe-icon{font-size:36px}.cafe-head h1{font-size:27px;margin:5px}.cafe-head p{color:var(--muted);font-size:13px;margin:4px}
+.menu-price{font-weight:800;color:var(--green);font-size:15px}
+.empty{text-align:center;color:var(--muted);padding:25px 8px;font-size:13px}
+footer{text-align:center;color:#879087;font-size:11px;padding:18px}
+.hidden{display:none!important}
+@media(min-width:600px){main{padding-top:24px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><div class="logo">Menu<span>Mate</span></div><div class="pill">FIRST DEMO · v0.1</div></div>
+  <p>A simple digital menu for small cafes.</p>
+</div></header>
+<nav>
+  <button id="ownerTab" class="active" onclick="showTab('owner')">Owner Dashboard</button>
+  <button id="menuTab" onclick="showTab('menu')">Customer Menu</button>
+</nav>
+<main>
+  <div class="notice"><strong>Demo only:</strong> Changes are saved on this device/browser. This is not yet a live restaurant account or public QR menu.</div>
+
+  <section id="owner">
+    <h1>Manage your menu</h1>
+    <p class="sub">Add items, update prices and mark items unavailable.</p>
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:16px">Cafe details</h3>
+      <label for="cafeName">Cafe name</label>
+      <input id="cafeName" maxlength="45" value="The Little Cafe" oninput="saveCafe()">
+      <label for="tagline">Short tagline</label>
+      <input id="tagline" maxlength="70" value="Coffee, bites & good times" oninput="saveCafe()">
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:16px">Add a menu item</h3>
+      <div class="formgrid">
+        <div><label for="itemName">Item name</label><input id="itemName" placeholder="e.g. Cold Coffee" maxlength="45"></div>
+        <div><label for="itemPrice">Price (₹)</label><input id="itemPrice" type="number" min="1" max="99999" placeholder="e.g. 120"></div>
+        <div><label for="itemCategory">Category</label><select id="itemCategory"><option>Hot Coffee</option><option>Cold Drinks</option><option>Snacks</option><option>Desserts</option><option>Other</option></select></div>
+        <div><label for="itemEmoji">Icon</label><select id="itemEmoji"><option value="☕">☕ Coffee</option><option value="🧋">🧋 Cold drink</option><option value="🥪">🥪 Sandwich</option><option value="🍔">🍔 Burger</option><option value="🍟">🍟 Fries</option><option value="🍰">🍰 Dessert</option><option value="🍕">🍕 Pizza</option><option value="🥤">🥤 Beverage</option></select></div>
+      </div>
+      <button class="primary" onclick="addItem()">＋ Add item to menu</button>
+      <p id="formMessage" style="font-size:12px;color:var(--green);margin:8px 0 0"></p>
+    </div>
+    <div class="card">
+      <div class="row"><h3 style="margin:0;font-size:16px">Current items</h3><button class="secondary" style="flex:0 0 auto" onclick="resetDemo()">Reset demo</button></div>
+      <div id="ownerItems"></div>
+    </div>
+  </section>
+
+  <section id="menu" class="hidden">
+    <div class="card">
+      <div class="cafe-head">
+        <div class="cafe-icon">☕</div>
+        <h1 id="publicCafeName">The Little Cafe</h1>
+        <p id="publicTagline">Coffee, bites & good times</p>
+        <p>Our Menu</p>
+      </div>
+      <div id="publicItems"></div>
+    </div>
+    <p class="sub" style="text-align:center">Please ask our team if you have any food allergies.</p>
+  </section>
+  <footer>MenuMate demo · Made for small cafes</footer>
+</main>
+<script>
+const starterItems = [
+ {id:1,name:"Espresso",price:70,category:"Hot Coffee",emoji:"☕",available:true},
+ {id:2,name:"Cappuccino",price:110,category:"Hot Coffee",emoji:"☕",available:true},
+ {id:3,name:"Cold Coffee",price:120,category:"Cold Drinks",emoji:"🧋",available:true},
+ {id:4,name:"Veg Sandwich",price:100,category:"Snacks",emoji:"🥪",available:true},
+ {id:5,name:"Chocolate Cake",price:90,category:"Desserts",emoji:"🍰",available:false}
+];
+let items = JSON.parse(localStorage.getItem("menumate_items") || "null") || starterItems;
+let cafe = JSON.parse(localStorage.getItem("menumate_cafe") || "null") || {name:"The Little Cafe",tagline:"Coffee, bites & good times"};
+function persist(){localStorage.setItem("menumate_items",JSON.stringify(items));render();}
+function saveCafe(){cafe.name=document.getElementById("cafeName").value.trim()||"Your Cafe";cafe.tagline=document.getElementById("tagline").value.trim();localStorage.setItem("menumate_cafe",JSON.stringify(cafe));renderPublicHeader();}
+function renderPublicHeader(){document.getElementById("publicCafeName").textContent=cafe.name;document.getElementById("publicTagline").textContent=cafe.tagline;}
+function showTab(tab){document.getElementById("owner").classList.toggle("hidden",tab!=="owner");document.getElementById("menu").classList.toggle("hidden",tab!=="menu");document.getElementById("ownerTab").classList.toggle("active",tab==="owner");document.getElementById("menuTab").classList.toggle("active",tab==="menu");render();}
+function addItem(){
+ const name=document.getElementById("itemName").value.trim(), price=Number(document.getElementById("itemPrice").value);
+ if(!name||!Number.isFinite(price)||price<=0){document.getElementById("formMessage").textContent="Please enter an item name and a valid price.";return;}
+ items.push({id:Date.now(),name,price,category:document.getElementById("itemCategory").value,emoji:document.getElementById("itemEmoji").value,available:true});
+ document.getElementById("itemName").value="";document.getElementById("itemPrice").value="";
+ document.getElementById("formMessage").textContent="Item added.";persist();
+}
+function editPrice(id){const item=items.find(x=>x.id===id);if(!item)return;const next=prompt("Enter new price for "+item.name,item.price);if(next===null)return;const p=Number(next);if(!Number.isFinite(p)||p<=0){alert("Please enter a valid price.");return;}item.price=p;persist();}
+function editName(id){const item=items.find(x=>x.id===id);if(!item)return;const next=prompt("Enter item name",item.name);if(next===null||!next.trim())return;item.name=next.trim();persist();}
+function toggleAvailable(id){const item=items.find(x=>x.id===id);if(item){item.available=!item.available;persist();}}
+function deleteItem(id){if(!confirm("Delete this item from the demo menu?"))return;items=items.filter(x=>x.id!==id);persist();}
+function resetDemo(){if(!confirm("Reset the demo menu and cafe name?"))return;items=starterItems.map(x=>({...x}));cafe={name:"The Little Cafe",tagline:"Coffee, bites & good times"};localStorage.removeItem("menumate_items");localStorage.removeItem("menumate_cafe");document.getElementById("cafeName").value=cafe.name;document.getElementById("tagline").value=cafe.tagline;render();}
+function render(){
+ const owner=document.getElementById("ownerItems");
+ owner.innerHTML=items.length?"":"<div class='empty'>No menu items yet. Add your first item above.</div>";
+ items.forEach(item=>{owner.insertAdjacentHTML("beforeend",`<div class="item ${item.available?"":"off"}"><div class="emoji">${item.emoji}</div><div class="item-info"><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.category)} · ${item.available?"Available":"Unavailable"}</small><div class="item-actions"><button class="secondary" onclick="editPrice(${item.id})">Edit price</button><button class="secondary" onclick="editName(${item.id})">Rename</button><button class="secondary" onclick="toggleAvailable(${item.id})">${item.available?"Mark unavailable":"Mark available"}</button><button class="danger" onclick="deleteItem(${item.id})">Delete</button></div></div><div class="price">₹${item.price}</div></div>`);});
+ const pub=document.getElementById("publicItems");pub.innerHTML="";
+ const available=items.filter(x=>x.available);
+ if(!available.length){pub.innerHTML="<div class='empty'>No items are currently available.</div>";}
+ [...new Set(available.map(x=>x.category))].forEach(cat=>{
+   pub.insertAdjacentHTML("beforeend",`<div class="category">${escapeHTML(cat)}</div>`);
+   available.filter(x=>x.category===cat).forEach(item=>pub.insertAdjacentHTML("beforeend",`<div class="item"><div class="emoji">${item.emoji}</div><div class="item-info"><strong>${escapeHTML(item.name)}</strong><small>Freshly prepared</small></div><div class="menu-price">₹${item.price}</div></div>`));
+ });
+ renderPublicHeader();
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.getElementById("cafeName").value=cafe.name;document.getElementById("tagline").value=cafe.tagline;render();
+</script>
+</body>
+</html>
